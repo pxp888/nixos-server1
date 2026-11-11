@@ -135,6 +135,7 @@
     p7zip                 # 7-Zip compression tool (7z)
     zfs                   # ZFS CLI tools (zpool, zfs, etc.)
     sqlite                # SQLite command line client
+    gcc
   ];
 
   programs.firefox.enable = true;
@@ -152,11 +153,11 @@
   boot.kernelParams                 = [ "nvidia-drm.modeset=1" ];
   hardware.nvidia                   = {
     modesetting.enable      = true;
-    open                    = true;
+    open                    = false;
     powerManagement.enable  = false;
     powerManagement.finegrained = false;
     nvidiaSettings          = true;
-    package                 = config.boot.kernelPackages.nvidiaPackages.stable;
+    package                 = config.boot.kernelPackages.nvidiaPackages.production;
   };
 
   services.xserver.videoDrivers = [ "nvidia" ];
