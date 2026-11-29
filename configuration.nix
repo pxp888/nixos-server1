@@ -136,6 +136,7 @@
     zfs                   # ZFS CLI tools (zpool, zfs, etc.)
     sqlite                # SQLite command line client
     gcc
+    cloudflared
   ];
 
   programs.firefox.enable = true;
@@ -153,11 +154,11 @@
   boot.kernelParams                 = [ "nvidia-drm.modeset=1" ];
   hardware.nvidia                   = {
     modesetting.enable      = true;
-    open                    = false;
+    open                    = true;
     powerManagement.enable  = false;
     powerManagement.finegrained = false;
     nvidiaSettings          = true;
-    package                 = config.boot.kernelPackages.nvidiaPackages.production;
+    package                 = config.boot.kernelPackages.nvidiaPackages.stable;
   };
 
   services.xserver.videoDrivers = [ "nvidia" ];

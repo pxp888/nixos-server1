@@ -1,0 +1,10 @@
+
+# list generations 
+sudo nixos-rebuild list-generations
+
+# keep latest 
+nix-env -p /nix/var/nix/profiles/system --delete-generations +5
+
+# garbage collect 
+sudo nix-collect-garbage
+
