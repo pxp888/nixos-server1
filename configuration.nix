@@ -137,6 +137,7 @@
     sqlite                # SQLite command line client
     gcc
     cloudflared
+    google-chrome          # Web Serial (ESP32 flashing); 26.05 has no programs.google-chrome module
   ];
 
   programs.firefox.enable = true;
