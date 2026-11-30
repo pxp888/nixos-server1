@@ -142,6 +142,13 @@
   programs.firefox.enable = true;
   programs.neovim.enable  = true;   # nvim + default config in /etc/nvim
   programs.nix-ld.enable = true;
+  # Prebuilt binaries (Strata's engine, pip wheels, AppImages) ask for /lib64/ld-linux, and
+  # nix-ld answers that with its own library path. NixOS has no ld.so.cache and the NVIDIA
+  # driver's userspace lives only in /run/opengl-driver/lib, so such a binary says
+  # "libcuda.so.1: cannot open shared object file". This is the same package the kernel module
+  # comes from, and nix-ld appends its path after LD_LIBRARY_PATH, so a bundled CUDA of another
+  # version still wins.
+  programs.nix-ld.libraries = lib.mkAfter [ config.hardware.nvidia.package ];
 
   # ============================================================
   # Graphics Support (CRITICAL for GDM/GNOME to launch)
